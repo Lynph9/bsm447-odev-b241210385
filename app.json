@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "PolisFlix",
+    "slug": "polisflix",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "owner": "lynph",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lynph.polisflix"
+    },
+    "android": {
+      "package": "com.lynph.polisflix",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F172A"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0F172A"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b0f926bb-5449-4d3b-abfd-d6893c932422"
+      }
+    }
+  }
+}

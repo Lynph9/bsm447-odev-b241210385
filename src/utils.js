@@ -1,0 +1,28 @@
+export function cleanHtml(html) {
+  if (!html || typeof html !== 'string') {
+    return 'Özet bilgisi bulunmuyor.';
+  }
+
+  const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  return text || 'Özet bilgisi bulunmuyor.';
+}
+
+export function formatRating(rating) {
+  if (rating && typeof rating.average === 'number') {
+    return `★ ${rating.average.toFixed(1).replace('.', ',')}`;
+  }
+
+  return '★ Puan yok';
+}
+
+export function formatGenres(genres) {
+  if (Array.isArray(genres) && genres.length > 0) {
+    return genres.join(', ');
+  }
+
+  return 'Belirtilmemiş';
+}
+
+export function formatPremiered(premiered) {
+  return premiered || 'Tarih belirtilmemiş';
+}
