@@ -71,7 +71,7 @@ export default function ListScreen({ navigation }) {
   const hasMore = visibleCount < filteredShows.length;
 
   function renderShowItem({ item }) {
-    const posterUrl = item.image?.medium || null;
+    const posterUrl = item.image?.medium || item.image?.original || null;
 
     return (
       <TouchableOpacity
@@ -111,7 +111,7 @@ export default function ListScreen({ navigation }) {
     if (hasMore) {
       return (
         <TouchableOpacity style={styles.moreButton} onPress={handleLoadMore} activeOpacity={0.8}>
-          <Text style={styles.moreButtonText}>Daha fazla göster (+10)</Text>
+          <Text style={styles.moreButtonText}>Daha fazla göster (+{PAGE_SIZE})</Text>
         </TouchableOpacity>
       );
     }
@@ -166,15 +166,11 @@ export default function ListScreen({ navigation }) {
         data={visibleShows}
         keyExtractor={(item) => String(item.id)}
         renderItem={renderShowItem}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         contentContainerStyle={
           visibleShows.length === 0 ? styles.emptyListContent : styles.listContent
         }
-        onEndReached={() => {
-          if (hasMore) {
-            handleLoadMore();
-          }
-        }}
-        onEndReachedThreshold={0.2}
         ListEmptyComponent={
           <View style={styles.emptyBox}>
             <Ionicons name="search-outline" size={32} color="#94A3B8" />

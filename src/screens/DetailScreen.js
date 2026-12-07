@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import {
+  Alert,
   Image,
   ScrollView,
   StyleSheet,
@@ -20,7 +21,7 @@ export default function DetailScreen({ route }) {
 
   useFocusEffect(
     useCallback(() => {
-      if (!show?.id) {
+      if (show?.id == null) {
         return undefined;
       }
 
@@ -59,6 +60,8 @@ export default function DetailScreen({ route }) {
         await saveShow(show);
         setSaved(true);
       }
+    } catch {
+      Alert.alert('Hata', 'Kayıt işlemi sırasında bir sorun oluştu.');
     } finally {
       setBusy(false);
     }
@@ -136,6 +139,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 16,
+    paddingBottom: 32,
     gap: 14,
   },
   heroCard: {

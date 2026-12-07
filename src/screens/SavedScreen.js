@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import {
+  Alert,
   FlatList,
   Image,
   StyleSheet,
@@ -15,6 +16,7 @@ import { formatPremiered, formatRating } from '../utils';
 
 export default function SavedScreen({ navigation }) {
   const [savedShows, setSavedShows] = useState([]);
+  const [removingId, setRemovingId] = useState(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -32,12 +34,23 @@ export default function SavedScreen({ navigation }) {
   );
 
   async function handleRemove(showId) {
-    const updated = await removeShow(showId);
-    setSavedShows(updated);
+    if (removingId === showId) {
+      return;
+    }
+
+    setRemovingId(showId);
+    try {
+      const updated = await removeShow(showId);
+      setSavedShows(updated);
+    } catch {
+      Alert.alert('Hata', 'Kayıt silinirken bir sorun oluştu.');
+    } finally {
+      setRemovingId(null);
+    }
   }
 
   function renderSavedItem({ item }) {
-    const posterUrl = item.image?.medium || null;
+    const posterUrl = item.image?.medium || item.image?.original || null;
 
     return (
       <View style={styles.card}>
@@ -67,6 +80,7 @@ export default function SavedScreen({ navigation }) {
         <TouchableOpacity
           style={styles.removeButton}
           activeOpacity={0.75}
+          disabled={removingId === item.id}
           onPress={() => handleRemove(item.id)}
         >
           <Text style={styles.removeButtonText}>Çıkar</Text>
