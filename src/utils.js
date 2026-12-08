@@ -26,3 +26,11 @@ export function formatGenres(genres) {
 export function formatPremiered(premiered) {
   return premiered || 'Tarih belirtilmemiş';
 }
+
+export function normalizeSearchText(text) {
+  if (!text || typeof text !== 'string') {
+    return '';
+  }
+
+  return text.trim().replace(/İ/g, 'i').toLowerCase();
+}

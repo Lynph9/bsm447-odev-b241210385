@@ -12,7 +12,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 
 import { fetchPoliceShows } from '../api';
-import { formatPremiered, formatRating } from '../utils';
+import { formatPremiered, formatRating, normalizeSearchText } from '../utils';
 
 const PAGE_SIZE = 10;
 
@@ -62,9 +62,9 @@ export default function ListScreen({ navigation }) {
     setVisibleCount((prev) => prev + PAGE_SIZE);
   }
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = normalizeSearchText(query);
   const filteredShows = shows.filter((item) =>
-    (item.name || '').toLowerCase().includes(normalizedQuery)
+    normalizeSearchText(item.name).includes(normalizedQuery)
   );
 
   const visibleShows = filteredShows.slice(0, visibleCount);
