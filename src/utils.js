@@ -24,7 +24,16 @@ export function formatGenres(genres) {
 }
 
 export function formatPremiered(premiered) {
-  return premiered || 'Tarih belirtilmemiş';
+  if (!premiered || typeof premiered !== 'string') {
+    return 'Tarih belirtilmemiş';
+  }
+
+  const parts = premiered.split('-');
+  if (parts.length === 3) {
+    return `${parts[2]}.${parts[1]}.${parts[0]}`;
+  }
+
+  return premiered;
 }
 
 export function normalizeSearchText(text) {
