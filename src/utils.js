@@ -3,7 +3,17 @@ export function cleanHtml(html) {
     return 'Özet bilgisi bulunmuyor.';
   }
 
-  const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const text = html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
   return text || 'Özet bilgisi bulunmuyor.';
 }
 
