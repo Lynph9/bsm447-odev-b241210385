@@ -2,6 +2,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const STORAGE_KEY = 'polisflix_saved_shows';
 
+function isValidShow(item) {
+  return Boolean(item && item.id != null);
+}
+
+function sameId(a, b) {
+  return String(a) === String(b);
+}
+
 export async function getSavedShows() {
   try {
     const raw = await AsyncStorage.getItem(STORAGE_KEY);
@@ -10,24 +18,28 @@ export async function getSavedShows() {
     }
 
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed.filter(isValidShow) : [];
   } catch {
     return [];
   }
 }
 
 export async function isShowSaved(showId) {
-  const list = await getSavedShows();
-  return list.some((item) => item.id === showId);
-}
-
-export async function saveShow(show) {
-  if (!show || show.id == null) {
-    return [];
+  if (showId == null) {
+    return false;
   }
 
   const list = await getSavedShows();
-  if (list.some((item) => item.id === show.id)) {
+  return list.some((item) => sameId(item.id, showId));
+}
+
+export async function saveShow(show) {
+  const list = await getSavedShows();
+  if (!isValidShow(show)) {
+    return list;
+  }
+
+  if (list.some((item) => sameId(item.id, show.id))) {
     return list;
   }
 
@@ -38,7 +50,15 @@ export async function saveShow(show) {
 
 export async function removeShow(showId) {
   const list = await getSavedShows();
-  const updated = list.filter((item) => item.id !== showId);
+  if (showId == null) {
+    return list;
+  }
+
+  const updated = list.filter((item) => !sameId(item.id, showId));
+  if (updated.length === list.length) {
+    return list;
+  }
+
   await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   return updated;
 }
