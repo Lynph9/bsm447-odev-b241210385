@@ -94,6 +94,8 @@ export default function DetailScreen({ route }) {
         onPress={handleToggleSave}
         disabled={busy}
         activeOpacity={0.8}
+        accessibilityRole="button"
+        accessibilityState={{ busy }}
       >
         <Ionicons
           name={saved ? 'bookmark' : 'bookmark-outline'}

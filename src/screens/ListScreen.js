@@ -77,6 +77,8 @@ export default function ListScreen({ navigation }) {
       <TouchableOpacity
         style={styles.card}
         activeOpacity={0.78}
+        accessibilityRole="button"
+        accessibilityLabel={`${item.name} detayını aç`}
         onPress={() => navigation.navigate('Detail', { show: item })}
       >
         {posterUrl ? (
@@ -110,7 +112,12 @@ export default function ListScreen({ navigation }) {
 
     if (hasMore) {
       return (
-        <TouchableOpacity style={styles.moreButton} onPress={handleLoadMore} activeOpacity={0.8}>
+        <TouchableOpacity
+          style={styles.moreButton}
+          onPress={handleLoadMore}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+        >
           <Text style={styles.moreButtonText}>Daha fazla göster (+{PAGE_SIZE})</Text>
         </TouchableOpacity>
       );
@@ -137,7 +144,12 @@ export default function ListScreen({ navigation }) {
       <View style={styles.centerBox}>
         <Ionicons name="cloud-offline-outline" size={40} color="#DC2626" />
         <Text style={styles.errorText}>{error}</Text>
-        <TouchableOpacity style={styles.retryButton} onPress={loadShows} activeOpacity={0.8}>
+        <TouchableOpacity
+          style={styles.retryButton}
+          onPress={loadShows}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+        >
           <Text style={styles.retryButtonText}>Tekrar dene</Text>
         </TouchableOpacity>
       </View>
@@ -153,6 +165,7 @@ export default function ListScreen({ navigation }) {
             style={styles.searchInput}
             placeholder="Dizi ara..."
             placeholderTextColor="#94A3B8"
+            accessibilityLabel="Dizi ara"
             value={query}
             onChangeText={handleSearchChange}
             autoCapitalize="none"

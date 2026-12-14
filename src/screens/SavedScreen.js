@@ -57,6 +57,8 @@ export default function SavedScreen({ navigation }) {
         <TouchableOpacity
           style={styles.cardMain}
           activeOpacity={0.78}
+          accessibilityRole="button"
+          accessibilityLabel={`${item.name} detayını aç`}
           onPress={() => navigation.navigate('Detail', { show: item })}
         >
           {posterUrl ? (
@@ -81,6 +83,9 @@ export default function SavedScreen({ navigation }) {
           style={styles.removeButton}
           activeOpacity={0.75}
           disabled={removingId === item.id}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityRole="button"
+          accessibilityLabel={`${item.name} dizisini kaydedilenlerden çıkar`}
           onPress={() => handleRemove(item.id)}
         >
           <Text style={styles.removeButtonText}>Çıkar</Text>
