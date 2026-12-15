@@ -33,6 +33,6 @@ eas build -p android --profile preview
 
 ## Bağlantılar
 
-- **APK İndirme Bağlantısı:** https://expo.dev/artifacts/eas/Aqcadg75mTzh-41NQQ7G83xjYSnwmIafDBVqosXHtJY.apk
-- **EAS Build Sayfası:** https://expo.dev/accounts/lynph/projects/polisflix/builds/31074324-922c-4c98-82ff-264d8f47ad70
-- **Ekran Kaydı (maks. 1 dk):** *(iPhone ekran kaydı alınıp eklenecek)*
+- **APK İndirme Bağlantısı:** https://expo.dev/artifacts/eas/KGUDix7ILxS2WLjATH9hVXBDkWjb0h6rxFrEVAWm2as.apk
+- **EAS Build Sayfası:** https://expo.dev/accounts/lynph/projects/polisflix/builds/23ebf5fa-ce5f-4773-9e0b-e22b73d91d07
+- **Ekran Kaydı:** https://drive.google.com/file/d/124rBZOQvKr190dYFBNXq_8gWKMfHpEJU/view?usp=sharing
